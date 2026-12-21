@@ -1,0 +1,5 @@
+-- A false claim, kept as a test: xs[len(xs) // 2] is NOT in range for an empty xs. The checker must refuse it.
+from Prim.Native.Nat use ℕ, ◌/◌, ◌<◌
+
+pub middle-in-range : (n : ℕ) → n / 2 < n
+middle-in-range n = omega

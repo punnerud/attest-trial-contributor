@@ -4,6 +4,7 @@ name: validate
 on:
   workflow_dispatch:
   push:
+    paths: ["src/**"]
 permissions:
   contents: read
   id-token: write

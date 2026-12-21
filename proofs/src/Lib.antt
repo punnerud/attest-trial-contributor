@@ -1,0 +1,14 @@
+-- Index facts for src/textutil.py, stated over natural numbers and checked by AnTT.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+
+-- middle: xs[len(xs) // 2] is in range when xs is not empty.
+pub middle-in-range : (n : ℕ) → 0 < n → n / 2 < n
+middle-in-range n h = omega
+
+-- longest_run: xs[i - 1] is in range when 0 < i and i < len(xs).
+pub previous-in-range : (i n : ℕ) → 0 < i → i < n → i - 1 < n
+previous-in-range i n h k = omega
+
+-- A loop that stops below n keeps its next index at most n.
+pub next-at-most : (i n : ℕ) → i < n → i + 1 ≤ n
+next-at-most i n h = omega
