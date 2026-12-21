@@ -1,0 +1,14 @@
+name: prove-fast
+on:
+  workflow_dispatch:
+  push:
+    paths: ["proofs/**", ".github/workflows/prove-fast.yml"]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  prove:
+    uses: punnerud/attest-trial/.github/workflows/prove-fast.yml@60e5584ba9b13593d0ecb88034e1a23a8c6c86ea
+    with:
+      path: proofs
