@@ -1,0 +1,28 @@
+# The dishonest path, kept here as a test: this repository writes a result by itself, in the same format,
+# and attests it. GitHub signs it, but the signer is this file and not the pinned workflow, so a checker
+# that asks for the right signer must refuse it.
+name: forged
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  forge:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Write a result without running the tool
+        env:
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          printf '{\n "commit": "%s",\n "format": 1,\n "functions": [],\n "python": "forged",\n "repository": "%s"\n}\n' "$COMMIT" "$REPO" > result.json
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forged
+          path: result.json

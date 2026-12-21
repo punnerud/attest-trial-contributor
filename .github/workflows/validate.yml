@@ -1,0 +1,15 @@
+# The honest path: the validation runs in this repository, with the workflow of punnerud/attest-trial,
+# pinned by full commit hash.
+name: validate
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  validate:
+    uses: punnerud/attest-trial/.github/workflows/validate.yml@9dd8726a927dcd017049827474a0974534cc144f
+    with:
+      path: src
